@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Semanal · Conquest Brasil</title>
+  <meta name="description" content="Os campeões de cada semana do formato Conquest de Magic no Brasil: decklists, rankings e histórico da temporada.">
+  <meta property="og:title" content="Report Semanal · Conquest Brasil">
+  <meta property="og:description" content="Campeões da semana, decklists e rankings da temporada.">
+  <link rel="icon" href="assets/logo-icone.png">
+  <link rel="preload" href="fontes/ClashDisplay-Semibold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Peças comuns aos cards dos campeões (coordenadas do modelo .ai, card de 1370 x 462) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-painel" gradientUnits="userSpaceOnUse" x1="534.4" y1="0" x2="419.1" y2="0">
+        <stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <linearGradient id="g-selo" gradientUnits="userSpaceOnUse" x1="1050.34" y1="40.63" x2="918.1" y2="130.79">
+        <stop offset="0" stop-color="#04402b"/><stop offset="1" stop-color="#051c23"/>
+      </linearGradient>
+      <linearGradient id="g-ouro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="490" y2="440">
+        <stop offset="0" stop-color="#ffe48a"/><stop offset=".5" stop-color="#e8b63e"/><stop offset="1" stop-color="#c18f2c"/>
+      </linearGradient>
+      <!-- sombra das etiquetas V-D-E: preto que chega a 20% (Multiplicar) do lado da linha branca -->
+      <linearGradient id="g-vde" gradientUnits="userSpaceOnUse" x1="1189.96" y1="225.69" x2="1152.73" y2="247.07">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>
+      </linearGradient>
+      <!-- card do celular (modelo em pé) -->
+      <linearGradient id="g-vde-m" gradientUnits="userSpaceOnUse" x1="1383.97" y1="1090.58" x2="1279.88" y2="1150.37">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>
+      </linearGradient>
+      <!-- fundo do painel: preto puro logo abaixo da arte (sombra), clareando até o preto Conquest -->
+      <linearGradient id="g-painel-m" gradientUnits="userSpaceOnUse" x1="0" y1="890" x2="0" y2="830">
+        <stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#060607"/>
+      </linearGradient>
+      <linearGradient id="g-ouro-m" gradientUnits="userSpaceOnUse" x1="180" y1="70" x2="1530" y2="1550">
+        <stop offset="0" stop-color="#ffe48a"/><stop offset=".5" stop-color="#e8b63e"/><stop offset="1" stop-color="#c18f2c"/>
+      </linearGradient>
+      <filter id="sombra-selo" x="-20%" y="-30%" width="140%" height="170%">
+        <feDropShadow dx="7" dy="7" stdDeviation="8" flood-color="#000" flood-opacity=".5"/>
+      </filter>
+      <clipPath id="clip-m"><polygon points="188.98,244.6 1517.5,78.03 1517.5,847.94 188.98,847.94"/></clipPath>
+      <clipPath id="clip-m1"><polygon points="188.98,244.6 849.24,161.82 849.24,847.94 188.98,847.94"/></clipPath>
+      <clipPath id="clip-m2"><polygon points="857.24,160.82 1517.5,78.03 1517.5,847.94 857.24,847.94"/></clipPath>
+      <!-- card do Showdown: a arte escurece de cima para baixo (no .ai é branco→preto em Multiplicar),
+           chegando ao preto perto da base da arte para se misturar com o fundo das informações -->
+      <linearGradient id="g-sd" gradientUnits="userSpaceOnUse" x1="0" y1="255.79" x2="0" y2="1078.55">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".1" stop-color="#000" stop-opacity=".066"/>
+        <stop offset=".2" stop-color="#000" stop-opacity=".15"/><stop offset=".3" stop-color="#000" stop-opacity=".242"/>
+        <stop offset=".4" stop-color="#000" stop-opacity=".34"/><stop offset=".5" stop-color="#000" stop-opacity=".441"/>
+        <stop offset=".6" stop-color="#000" stop-opacity=".548"/><stop offset=".7" stop-color="#000" stop-opacity=".657"/>
+        <stop offset=".8" stop-color="#000" stop-opacity=".769"/><stop offset=".9" stop-color="#000" stop-opacity=".883"/>
+        <stop offset="1" stop-color="#000" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="g-sd-link" gradientUnits="userSpaceOnUse" x1="284" y1="1161.89" x2="235.2" y2="1299.3">
+        <stop offset="0" stop-color="#04402b"/><stop offset="1" stop-color="#051c23"/>
+      </linearGradient>
+      <clipPath id="clip-sd"><polygon points="10,10 961.78,10 1150.55,198.77 1150.55,1150.55 10,1150.55"/></clipPath>
+      <clipPath id="clip-sd1"><polygon points="10,10 575.27,10 575.27,1150.55 10,1150.55"/></clipPath>
+      <clipPath id="clip-sd2"><polygon points="585.27,10 961.78,10 1150.55,198.77 1150.55,1150.55 585.27,1150.55"/></clipPath>
+      <clipPath id="clip-unica"><polygon points="8.74,79.65 485.05,12.5 485.05,367.16 8.74,434.3"/></clipPath>
+      <clipPath id="clip-p1"><polygon points="8.74,54.55 239.5,22 244.15,376 8.74,409.2"/></clipPath>
+      <clipPath id="clip-p2"><polygon points="239.5,47.13 485.04,12.5 485.04,367.16 244.15,401.11"/></clipPath>
+    </defs>
+  </svg>
+  <header class="topo">
+    <div class="topo-in">
+      <a href="#" class="logo" aria-label="Conquest Brasil"><img src="assets/logo-horizontal.png" alt="Conquest Brasil"></a>
+      <nav class="menu">
+        <a href="#semana">Semana</a>
+        <a href="#temporada">Temporada</a>
+        <a href="#historico">Histórico</a>
+        <a href="#showdown">Showdown</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="listras" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <h1>Report<br>Semanal</h1>
+        <p class="hero-sub"><b>Confira os campeões</b><span class="seta" aria-hidden="true"></span></p>
+        <p class="hero-periodo" id="periodo">carregando…</p>
+      </div>
+      <div class="seletor" role="group" aria-label="Escolher semana">
+        <button class="btn-seta" id="ant" aria-label="Semana anterior">‹</button>
+        <select id="sel-semana" aria-label="Semana"></select>
+        <button class="btn-seta" id="prox" aria-label="Próxima semana">›</button>
+      </div>
+      <div class="resumo-semana" id="resumo-semana"></div>
+    </div>
+  </section>
+
+  <main>
+    <section id="semana" class="bloco">
+      <div class="grade-cards" id="cards"></div>
+    </section>
+
+    <section id="temporada" class="bloco">
+      <h2 class="titulo">Temporada <span id="ano">2026</span></h2>
+      <div class="tiles" id="tiles"></div>
+
+      <div class="painel">
+        <h3 class="sub">Eventos por mês</h3>
+        <div class="colunas" id="por-mes"></div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">
+          <h3 class="sub">Ranking</h3>
+          <div class="abas" role="tablist" id="abas-ranking">
+            <button role="tab" data-r="player" aria-selected="true">Players</button>
+            <button role="tab" data-r="comandante" aria-selected="false">Comandantes</button>
+            <button role="tab" data-r="loja" aria-selected="false">Lojas</button>
+          </div>
+        </div>
+        <p class="nota" id="nota-ranking"></p>
+        <ol class="ranking" id="ranking"></ol>
+        <button class="btn-mais" id="mais-ranking">Ver todos</button>
+      </div>
+    </section>
+
+    <section id="historico" class="bloco">
+      <h2 class="titulo">Histórico</h2>
+      <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar player, comandante ou loja…" aria-label="Buscar">
+        <select id="filtro-loja" aria-label="Filtrar por loja"><option value="">Todas as lojas</option></select>
+        <span class="contagem" id="contagem"></span>
+      </div>
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead><tr><th>Data</th><th>Loja</th><th>Campeão</th><th>Comandante</th><th class="num">V-D-E</th><th class="num">Players</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="showdown" class="bloco">
+      <h2 class="titulo-sd"><img src="assets/showdown-logo.png" alt="Conquest Showdown" width="744" height="347"></h2>
+      <p class="nota">O torneio online da Conquest Brasil. Campeões de cada edição.</p>
+      <div class="grade-showdown" id="showdown-lista"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-in">
+      <img src="assets/logo-horizontal.png" alt="Conquest Brasil" class="rodape-logo">
+      <p>Acompanhe os reports no <a href="https://www.instagram.com/conquest_brasil/" target="_blank" rel="noopener">Instagram @conquest_brasil</a>.</p>
+      <p class="mini">Resultados do <a href="https://manasync.io" target="_blank" rel="noopener">ManaSync</a> · Artes das cartas com crédito aos artistas (passe o mouse sobre a arte) · Magic: The Gathering é marca da Wizards of the Coast. <span id="atualizado"></span></p>
+    </div>
+  </footer>
+
+  <div class="dica" id="dica" role="tooltip" hidden></div>
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

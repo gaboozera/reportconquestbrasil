@@ -1,0 +1,245 @@
+/* Report Semanal · Conquest Brasil */
+/* Fontes da marca (arquivos copiados de #Materiais\Fontes) */
+@font-face { font-family: 'Clash Display'; src: url(fontes/ClashDisplay-Light.otf) format('opentype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url(fontes/ClashDisplay-Regular.otf) format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url(fontes/ClashDisplay-Medium.otf) format('opentype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url(fontes/ClashDisplay-Semibold.otf) format('opentype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url(fontes/ClashDisplay-Bold.otf) format('opentype'); font-weight: 700; font-display: swap; }
+/* Gobold Extras 2: um peso só (declarado de 100 a 900 para o navegador não "engordar" a letra) */
+@font-face { font-family: 'Gobold Extras 2'; src: url(fontes/GoboldExtras-Extra2.ttf) format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gobold Extras 2'; src: url(fontes/GoboldExtras-Extra2Italic.ttf) format('truetype'); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root {
+  --azul: #3349ff;
+  --azul-2: #2236e6;
+  --azul-3: #1222b0;
+  --azul-noite: #0a1250;
+  --azul-claro: #dfe4ff;
+  --verde: #3dff6e;
+  --vermelho: #ff0036;  /* vermelho Conquest (etiqueta D do VDE) */
+  --preto: #2b2b2e;     /* preto Conquest (43, 43, 46) */
+  --papel: #f4f6ff;
+  --tinta: #0b1033;
+  --tinta-2: #4a5180;
+  --linha: rgba(51, 73, 255, .12);
+  --raio: 4px;
+  --fonte: "Clash Display", "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: "Gobold Extras 2", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; font-family: var(--fonte); color: var(--tinta); font-weight: 500;
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, select, input { font: inherit; color: inherit; }
+
+/* ---------- Topo ---------- */
+.topo { position: sticky; top: 0; z-index: 20; background: var(--azul); box-shadow: 0 1px 0 rgba(255,255,255,.15); }
+.topo-in { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo img { height: 34px; width: auto; }
+.menu { display: flex; gap: 4px; }
+.menu a {
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .04em;
+  padding: 8px 12px; border-radius: var(--raio);
+}
+.menu a:hover { background: rgba(255,255,255,.14); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(140,90,255,.55), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(0,20,140,.6), transparent 60%),
+    var(--azul);
+}
+.hero::after { /* faixa verde diagonal */
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: 46px; height: 3px;
+  background: var(--verde); transform: rotate(-3deg); box-shadow: 0 0 18px rgba(61,255,110,.6);
+}
+.listras {
+  position: absolute; top: 0; left: 0; width: 380px; height: 26px;
+  background: repeating-linear-gradient(-45deg, #fff 0 14px, transparent 14px 28px); opacity: .9;
+}
+.hero-in {
+  position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px;
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "txt sel" "txt resumo"; gap: 20px 32px; align-items: end;
+}
+.hero-txt { grid-area: txt; }
+h1 {
+  margin: 0; font-family: var(--fonte-titulo); font-style: italic; font-weight: 900; text-transform: uppercase;
+  /* a fonte passa da caixa da linha: line-height maior + folga em volta para o degradê não cortar as letras */
+  font-size: clamp(58px, 10vw, 124px); line-height: 1; letter-spacing: -.01em;
+  padding: .06em .14em .04em 0; margin-bottom: -.06em;
+  background: linear-gradient(180deg, #fff 30%, #a9c8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { margin: 18px 0 0; display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: clamp(16px, 2vw, 22px); }
+.hero-sub b { font-weight: 600; }
+.seta { display: inline-block; width: 120px; height: 2px; background: #fff; position: relative; }
+.seta::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 2px solid #fff; border-right: 2px solid #fff; transform: rotate(45deg); }
+.hero-periodo { margin: 4px 0 0; font-size: clamp(16px, 2vw, 22px); text-transform: uppercase; font-weight: 400; }
+
+.seletor { grid-area: sel; display: flex; gap: 6px; justify-self: end; }
+.seletor select {
+  appearance: none; background: #fff; color: var(--azul-3); border: 0; border-radius: var(--raio);
+  padding: 10px 16px; font-weight: 600; min-width: 210px; cursor: pointer; text-align: center;
+}
+.btn-seta {
+  width: 44px; border: 2px solid #fff; background: transparent; color: #fff; border-radius: var(--raio);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.btn-seta:hover:not(:disabled) { background: #fff; color: var(--azul); }
+.btn-seta:disabled { opacity: .35; cursor: default; }
+.resumo-semana { grid-area: resumo; display: flex; gap: 10px; justify-self: end; }
+.chip { border: 2px solid rgba(255,255,255,.5); border-radius: var(--raio); padding: 8px 14px; text-align: center; min-width: 92px; }
+.chip b { display: block; font-family: var(--fonte-titulo); font-style: italic; font-weight: 800; font-size: 34px; line-height: 1; }
+.chip span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+
+/* ---------- Blocos ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.bloco { padding: 56px 0 8px; }
+#semana { padding-top: 40px; position: relative; z-index: 2; }
+.titulo {
+  margin: 0 0 20px; font-family: var(--fonte-titulo); font-style: italic; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(40px, 6vw, 64px); line-height: .95; color: var(--azul);
+}
+.sub { margin: 0; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.nota { margin: 6px 0 16px; color: var(--tinta-2); font-size: 14px; font-weight: 500; }
+
+/* ---------- Card do campeão (SVG montado pelo cards.js) ---------- */
+.grade-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 32px; }
+@media (min-width: 1000px) { .grade-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Cards maiores em todas as semanas (+20% e depois +10%; o card novo é mais estreito,
+   1390 em vez de 1430, então a largura cresce menos que o desenho). A grade sai da largura do site para caber. */
+@media (min-width: 1000px) {
+  .grade-cards.maior {
+    --largura: min(calc((1152px - 32px) / 2 * 1.32 * 1390 / 1430 * 2 + 32px), calc(100vw - 48px));
+    width: var(--largura); margin-left: calc((100% - var(--largura)) / 2);
+  }
+}
+/* Celular: o card em pé tem cantos vazios na diagonal (em cima à esquerda, embaixo à direita),
+   então um card pode "encaixar" um pouco no de cima */
+@media (max-width: 640px) {
+  .grade-cards { row-gap: 0; }
+  .grade-cards > .card + .card { margin-top: -9%; }
+}
+.card { display: block; width: 100%; height: auto; overflow: visible; transition: transform .2s ease; animation: entra .4s ease both; }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+.card:hover { transform: translateY(-3px); }
+.card text { font-family: 'Clash Display', system-ui, sans-serif; }
+.card .arte { opacity: 0; transition: opacity .4s ease; }
+.card .arte.ok { opacity: 1; }
+.card:not(.duplo) .so-duplo, .card.duplo .so-unica { display: none; }
+.card a { cursor: pointer; }
+.card a .botao { transition: filter .15s ease; }
+.card a:hover .botao { filter: brightness(1.25); }
+.card a.btn-lista:hover .botao { filter: brightness(1.1) saturate(1.3); }
+.card a.link-arte .arte { transition: filter .2s ease; }
+.card a.link-arte:hover .arte { filter: brightness(1.12); }
+.card a.link-arte:hover .etiqueta .botao { filter: brightness(1.25); }
+.card .sem-lista .botao { fill: #6b6b70; }
+.card .sem-lista text { fill: #d0d0d0; }.vazio { background: #fff; border: 3px dashed var(--azul); padding: 40px; text-align: center; font-weight: 600; }
+
+/* ---------- Temporada ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.tile { background: var(--azul); color: #fff; padding: 16px 18px; border-radius: var(--raio); }
+.tile b { display: block; font-family: var(--fonte-titulo); font-style: italic; font-weight: 900; font-size: 52px; line-height: 1; margin-bottom: 8px; }
+.tile span { display: block; font-size: 12px; line-height: 1.2; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; opacity: .9; }
+.painel { background: #fff; border: 2px solid var(--azul); border-radius: var(--raio); padding: 20px; margin-bottom: 20px; }
+.painel-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.colunas { display: flex; align-items: flex-end; gap: 6px; height: 200px; margin-top: 16px; padding-top: 20px; border-bottom: 1px solid #c9d0f5; }
+.col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: default; }
+.col-barra { width: 100%; max-width: 56px; background: var(--azul); border-radius: 4px 4px 0 0; position: relative; transition: background .15s; }
+.col:hover .col-barra { background: var(--azul-3); }
+.col-val { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--tinta); }
+.col-rot { display: flex; gap: 6px; }
+.col-rot span { flex: 1; text-align: center; font-size: 12px; text-transform: uppercase; color: var(--tinta-2); padding-top: 6px; }
+
+.abas { display: flex; background: var(--azul-claro); border-radius: var(--raio); padding: 3px; }
+.abas button { border: 0; background: transparent; padding: 7px 14px; border-radius: 3px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; color: var(--azul-3); }
+.abas button[aria-selected="true"] { background: var(--azul); color: #fff; }
+.ranking { list-style: none; margin: 0; padding: 0; }
+.ranking li { display: grid; grid-template-columns: 34px minmax(140px, 30%) 1fr; align-items: center; gap: 12px; padding: 5px 0; }
+.rk-pos { font-family: var(--fonte-titulo); font-style: italic; font-weight: 800; font-size: 22px; color: var(--azul); text-align: right; }
+.rk-nome { border: 0; background: none; padding: 0; text-align: left; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-nome:hover { color: var(--azul); text-decoration: underline; }
+.rk-nome small { color: var(--tinta-2); font-weight: 500; }
+.rk-barra { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 10px; }
+.rk-trilho { display: block; height: 16px; }
+.rk-barra i { display: block; height: 100%; background: var(--azul); border-radius: 0 4px 4px 0; min-width: 4px; }
+.rk-barra span { font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--tinta-2); }
+.rk-barra span b { color: var(--tinta); }
+.ranking li:nth-child(-n+3) .rk-barra i { background: linear-gradient(90deg, var(--azul), var(--azul-2)); }
+.btn-mais { margin-top: 12px; border: 2px solid var(--azul); background: #fff; color: var(--azul); padding: 8px 16px; border-radius: var(--raio); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
+.btn-mais:hover { background: var(--azul); color: #fff; }
+
+/* ---------- Histórico ---------- */
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.filtros input, .filtros select { border: 2px solid var(--azul); border-radius: var(--raio); padding: 10px 14px; background: #fff; font-weight: 500; }
+.filtros input { flex: 1; min-width: 240px; }
+.filtros input:focus, .filtros select:focus { outline: 3px solid var(--verde); outline-offset: 1px; }
+.contagem { font-size: 13px; color: var(--tinta-2); font-weight: 600; }
+.tabela-wrap { background: #fff; border: 2px solid var(--azul); border-radius: var(--raio); overflow: auto; max-height: 560px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela th { position: sticky; top: 0; background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; white-space: nowrap; }
+.tabela td { padding: 9px 12px; border-top: 1px solid #e3e7fb; vertical-align: top; }
+.tabela tr:hover td { background: #f0f3ff; }
+.tabela .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabela a { color: var(--azul-3); font-weight: 600; text-decoration: none; }
+.tabela a:hover { text-decoration: underline; }
+.tabela .data { white-space: nowrap; color: var(--tinta-2); }
+.tabela .data b { color: var(--tinta); }
+
+/* ---------- Showdown ---------- */
+/* Faixa no preto Conquest: começa em diagonal por trás do histórico e vai até o rodapé */
+body { overflow-x: clip; }
+#historico > * { position: relative; z-index: 1; }
+#showdown { position: relative; z-index: 0; color: #fff; }
+#showdown::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
+  top: calc(-70px - 8vw); bottom: -64px; background: var(--preto);
+  clip-path: polygon(0 8vw, 100% 0, 100% 100%, 0 100%);
+}
+#showdown .nota { color: #c9c9cf; }
+.titulo-sd { margin: 0 0 6px -8px; line-height: 0; }
+.titulo-sd img { width: min(420px, 80vw); height: auto; }
+/* Cards do Showdown (SVG do cards.js): 1 por linha no celular, 2 no tablet, 3 no computador */
+.grade-showdown { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 32px; }
+@media (min-width: 641px) { .grade-showdown { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .grade-showdown { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sd-card a.btn-torneio:hover .botao { filter: brightness(1.6); }
+/* ---------- Rodapé ---------- */
+.rodape { margin-top: 64px; background: var(--azul-noite); color: #fff; }
+.rodape-in { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+.rodape-logo { height: 30px; width: auto; margin-bottom: 14px; }
+.rodape p { margin: 6px 0; }
+.rodape .mini { font-size: 12px; opacity: .7; font-weight: 400; }
+
+/* ---------- Dica (tooltip) ---------- */
+.dica { position: fixed; z-index: 50; pointer-events: none; background: var(--tinta); color: #fff; padding: 8px 10px; border-radius: var(--raio); font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: 260px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .topo-in { padding: 10px 14px; gap: 10px; }
+  .logo { flex-shrink: 0; }
+  .logo img { height: 22px; width: auto; max-width: none; }
+  .menu { gap: 0; flex-shrink: 1; min-width: 0; }
+  .menu a { padding: 6px 6px; font-size: 11px; letter-spacing: .02em; }
+  .hero-in { grid-template-columns: 1fr; grid-template-areas: "txt" "sel" "resumo"; padding: 40px 16px 88px; }
+  .seletor, .resumo-semana { justify-self: stretch; }
+  .seletor select { flex: 1; min-width: 0; }
+  .resumo-semana .chip { flex: 1; min-width: 0; }
+  main { padding: 0 16px; }
+  .ranking li { grid-template-columns: 28px 1fr; }
+  .rk-barra { grid-column: 2; }
+  .tabela th:nth-child(2), .tabela td:nth-child(2) { display: none; }
+}
+@media (max-width: 480px) { .menu a:nth-child(4) { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
