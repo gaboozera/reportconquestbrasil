@@ -242,7 +242,7 @@ function mostrarHistorico() {
       <td class="data"><b>${ddmm(e.data)}</b> ${dia}</td>
       <td>${e.lojaLink ? `<a href="${esc(e.lojaLink)}" target="_blank" rel="noopener">${esc(l.nome)}</a>` : esc(l.nome)}</td>
       <td>${esc(e.player)}</td>
-      <td>${e.deck ? `<a href="${esc(e.deck)}" target="_blank" rel="noopener">${esc(e.comandante)}</a>` : esc(e.comandante)}</td>
+      <td>${!e.comandante ? '—' : e.deck ? `<a href="${esc(e.deck)}" target="_blank" rel="noopener">${esc(e.comandante)}</a>` : esc(e.comandante)}</td>
       <td class="num">${e.evento ? `<a href="${esc(e.evento)}" target="_blank" rel="noopener">${saldoTxt(e.saldo)}</a>` : saldoTxt(e.saldo)}</td>
       <td class="num">${e.players ?? ''}</td></tr>`;
   }).join('') || '<tr><td colspan="6">Nada encontrado.</td></tr>';
@@ -270,7 +270,10 @@ function ligarDicas() {
 async function iniciar() {
   DADOS = await fetch('dados.json', { cache: 'no-cache' }).then((r) => r.json());
   ARTES_LOCAIS = await fetch('artes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  for (const s of DADOS.semanas) for (const e of s.eventos) e.player = nomeOficial(e.player);
+  for (const s of DADOS.semanas) for (const e of s.eventos) {
+    e.player = nomeOficial(e.player);
+    if (/^\?+$|sem deck/i.test(String(e.comandante || '').trim())) e.comandante = ''; // planilha sem comandante: o card fica sem nome e sem arte
+  }
   for (const s of DADOS.showdown) s.player = nomeOficial(s.player);
   EVENTOS = DADOS.semanas.flatMap((s) => s.eventos).sort((a, b) => b.data.localeCompare(a.data) || (b.players || 0) - (a.players || 0));
 
@@ -313,9 +316,6 @@ async function iniciar() {
   mostrarHistorico();
   mostrarShowdown();
   ligarDicas();
-
-  const [d, h] = DADOS.atualizado.split(' ');
-  $('#atualizado').textContent = `· Atualizado em ${d.split('-').reverse().join('/')} às ${h}.`;
 }
 iniciar().catch((err) => {
   console.error(err);

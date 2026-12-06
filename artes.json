@@ -30,7 +30,12 @@
                                          "arquivo":  "artes/animar-soul-of-elements.jpg",
                                          "artista":  "Filip Burburan",
                                          "w":  800,
-                                         "h":  585
+                                         "h":  585,
+                                         "foco":  [
+                                                      0.45,
+                                                      0.4
+                                                  ],
+                                         "zoom":  1.1
                                      }
                                  ],
     "Arabella, Abandoned Doll":  [
@@ -426,7 +431,12 @@
                                        "arquivo":  "artes/gyruda-doom-of-depths.jpg",
                                        "artista":  "Tyler Jacobson",
                                        "w":  1000,
-                                       "h":  733
+                                       "h":  733,
+                                       "foco":  [
+                                                    0.69,
+                                                    0.52
+                                                ],
+                                       "zoom":  1.25
                                    }
                                ],
     "Haktos the Unscarred":  [
@@ -486,7 +496,12 @@
                                     "arquivo":  "artes/hidetsugu-and-kairi.jpg",
                                     "artista":  "Chris Rahn",
                                     "w":  1000,
-                                    "h":  795
+                                    "h":  795,
+                                    "foco":  [
+                                                 0.44,
+                                                 0.36
+                                             ],
+                                    "zoom":  1.15
                                 }
                             ],
     "Indominus Rex, Alpha":  [
@@ -634,7 +649,12 @@
                                      "arquivo":  "artes/knuckles-the-echidna.jpg",
                                      "artista":  "Tyler Walpole",
                                      "w":  1000,
-                                     "h":  751
+                                     "h":  751,
+                                     "foco":  [
+                                                  0.45,
+                                                  0.37
+                                              ],
+                                     "zoom":  1.15
                                  }
                              ],
     "Kraum \u0026 Reyhan":  [
@@ -794,7 +814,12 @@
                                            "arquivo":  "artes/lumra-bellow-of-the-woods.jpg",
                                            "artista":  "Matt Stewart",
                                            "w":  1000,
-                                           "h":  751
+                                           "h":  751,
+                                           "foco":  [
+                                                        0.35,
+                                                        0.33
+                                                    ],
+                                           "zoom":  1.2
                                        }
                                    ],
     "Lyse Hext":  [
@@ -904,7 +929,12 @@
                                       "arquivo":  "artes/miirym-sentinel-wyrm.jpg",
                                       "artista":  "Kekai Kotaki",
                                       "w":  1000,
-                                      "h":  782
+                                      "h":  782,
+                                      "foco":  [
+                                                   0.36,
+                                                   0.4
+                                               ],
+                                      "zoom":  1.15
                                   }
                               ],
     "Mizzix of the Izmagnus":  [
@@ -1016,7 +1046,12 @@
                                           "arquivo":  "artes/plagon-lord-of-the-beach.jpg",
                                           "artista":  "GOSSAN",
                                           "w":  626,
-                                          "h":  457
+                                          "h":  457,
+                                          "foco":  [
+                                                       0.43,
+                                                       0.37
+                                                   ],
+                                          "zoom":  1.15
                                       }
                                   ],
     "Prime Speaker Zegana":  [
@@ -1141,7 +1176,12 @@
                                          "arquivo":  "artes/shorikai-genesis-engine.jpg",
                                          "artista":  "Wisnu Tan",
                                          "w":  1000,
-                                         "h":  563
+                                         "h":  563,
+                                         "foco":  [
+                                                      0.45,
+                                                      0.3
+                                                  ],
+                                         "zoom":  1.1
                                      }
                                  ],
     "Sidar Kondo of Jamuraa \u0026 Dargo, the Shipwrecker":  [
