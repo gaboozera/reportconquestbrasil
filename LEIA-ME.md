@@ -23,13 +23,16 @@ Site simples (HTML, CSS e JavaScript, sem nada para instalar) que mostra os camp
 
 1. Depois de rodar o Apps Script da planilha, clicar com o botão direito em `_ferramentas\Atualizar dados.ps1` › **Executar com o PowerShell**.
 2. Rodar `_ferramentas\Preparar artes.ps1` do mesmo jeito (só busca o que ainda não tem).
-3. Publicar o `dados.json`, o `artes.json` e a pasta `artes/` (veja abaixo).
+3. Artes novas sem entrada no `enquadramento.json` ficam centralizadas: marcar o rosto (`foco`/`zoom`, conferindo também o recorte do celular) e rodar o `Preparar artes.ps1` de novo.
+4. Se a semana tiver capa no Instagram, acrescentar a linha na lista `CAPAS` do `app.js`.
+5. Conferir no servidor local (`Servidor local.ps1`) e fazer um commit na pasta `Site Report` (git que vem no GitHub Desktop: `%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
+6. No GitHub Desktop, clicar em **Push origin**. Em 1 a 2 minutos o site atualiza.
 
-## Publicar (grátis)
+## Onde está publicado
 
-**GitHub Pages:** criar um repositório público, enviar os arquivos pelo navegador ("Add file › Upload files") e ligar o Pages em Settings › Pages › Branch `main`. O site fica em `https://<usuario>.github.io/<repositorio>/`. Nas semanas seguintes, basta enviar o `dados.json` novo do mesmo jeito.
+**GitHub Pages:** repositório público `gaboozera/reportconquestbrasil` (Settings › Pages › branch `main`, pasta `/ (root)`). Site: https://gaboozera.github.io/reportconquestbrasil/
 
-**Cloudflare Pages:** Workers & Pages › Create › Pages › "Upload assets" e arrastar a pasta do site. Toda atualização é um novo envio da pasta.
+A pasta `_ferramentas/` não vai para o GitHub (está no `.gitignore`).
 
 ## Links diretos para uma semana
 
