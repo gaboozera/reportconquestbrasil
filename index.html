@@ -140,7 +140,16 @@
     </section>
 
     <section id="showdown" class="bloco">
-      <h2 class="titulo-sd"><img src="assets/showdown-logo.png" alt="Conquest Showdown" width="744" height="347"></h2>
+      <!-- fundo: arte do último campeão, em P&B, 10% e granulado (preenchido pelo app.js) -->
+      <div class="sd-fundo" id="sd-fundo" aria-hidden="true"></div>
+      <div class="sd-cab">
+        <h2 class="titulo-sd"><img src="assets/showdown-logo.png" alt="Conquest Showdown" width="744" height="347"></h2>
+        <div class="seletor seletor-sd" role="group" aria-label="Escolher season">
+          <button class="btn-seta" id="sd-ant" aria-label="Season anterior">‹</button>
+          <select id="sel-season" aria-label="Season"></select>
+          <button class="btn-seta" id="sd-prox" aria-label="Próxima season">›</button>
+        </div>
+      </div>
       <div class="grade-showdown" id="showdown-lista"></div>
     </section>
   </main>

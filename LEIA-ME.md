@@ -28,6 +28,12 @@ Site simples (HTML, CSS e JavaScript, sem nada para instalar) que mostra os camp
 5. Conferir no servidor local (`Servidor local.ps1`) e fazer um commit na pasta `Site Report` (git que vem no GitHub Desktop: `%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`).
 6. No GitHub Desktop, clicar em **Push origin**. Em 1 a 2 minutos o site atualiza.
 
+## Showdown: seasons e fundo
+
+- A seção do Showdown tem um seletor de season (igual ao das semanas). Para começar uma season nova, escrever **SEASON 2** (ou TEMPORADA 2) numa linha da coluna E da aba do Showdown, acima da primeira edição dela; as edições abaixo dessa linha entram na Season 2. Também vale uma aba nova com "Season 2" no nome. Sem nada disso, tudo é Season 1.
+- O fundo preto da seção mostra sempre a arte do **último campeão** do Showdown (P&B, 10% e granulado), sozinho, sem precisar mexer em nada. Partners e Backgrounds: só uma arte no fundo, a do primeiro nome (nos Backgrounds, a criatura).
+- No card do Showdown, o "&" dos partners fica sempre em Clash Regular.
+
 ## Onde está publicado
 
 **GitHub Pages:** repositório público `gaboozera/reportconquestbrasil` (Settings › Pages › branch `main`, pasta `/ (root)`). Site: https://gaboozera.github.io/reportconquestbrasil/

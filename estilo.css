@@ -186,7 +186,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .filtros input { flex: 1; min-width: 240px; }
 .filtros input:focus, .filtros select:focus { outline: 3px solid var(--verde); outline-offset: 1px; }
 .contagem { font-size: 13px; color: var(--tinta-2); font-weight: 600; }
-.tabela-wrap { background: #fff; border: 2px solid var(--azul); border-radius: var(--raio); overflow: auto; max-height: 560px; }
+.tabela-wrap { background: #fff; border: 2px solid var(--azul); border-radius: var(--raio); overflow: auto; max-height: 380px; max-width: 1040px; }
 .tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabela th { position: sticky; top: 0; background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; white-space: nowrap; }
 .tabela td { padding: 9px 12px; border-top: 1px solid #e3e7fb; vertical-align: top; }
@@ -208,6 +208,25 @@ body { overflow-x: clip; }
   clip-path: polygon(0 8vw, 100% 0, 100% 100%, 0 100%);
 }
 #showdown .nota { color: #c9c9cf; }
+/* Fundo: arte do último campeão em P&B, 10% de opacidade, com granulado; some em degradê para baixo */
+.sd-fundo {
+  position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
+  top: calc(-70px - 8vw); height: calc(70px + 8vw + min(760px, 120vw));
+  display: flex; overflow: hidden; pointer-events: none;
+  clip-path: polygon(0 8vw, 100% 0, 100% 100%, 0 100%);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+}
+.sd-fundo img { flex: 1; min-width: 0; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); opacity: .1; }
+.sd-fundo::after {
+  content: ""; position: absolute; inset: 0; opacity: .14; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.sd-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+/* seletor de season no vermelho Conquest */
+.seletor-sd select { background: var(--vermelho); color: #fff; min-width: 220px; text-transform: uppercase; font-weight: 600; font-style: italic; letter-spacing: .03em; }
+.seletor-sd select option { background: var(--preto); font-style: normal; }
+.seletor-sd .btn-seta { border-color: var(--vermelho); color: var(--vermelho); }
+.seletor-sd .btn-seta:hover:not(:disabled) { background: var(--vermelho); color: #fff; }
 .titulo-sd { margin: 0 0 6px -8px; line-height: 0; }
 .titulo-sd img { width: min(420px, 80vw); height: auto; }
 /* Cards do Showdown (SVG do cards.js): 1 por linha no celular, 2 no tablet, 3 no computador */
@@ -247,6 +266,11 @@ body { overflow-x: clip; }
   .ranking li { grid-template-columns: 28px 1fr; }
   .rk-barra { grid-column: 2; }
   .tabela th:nth-child(2), .tabela td:nth-child(2) { display: none; }
+  /* tabela menor no celular, com margem dos lados para rolar a página sem esbarrar nela */
+  .tabela-wrap { max-height: 280px; margin: 0 14px; }
+  .tabela { font-size: 13px; }
+  .sd-cab { flex-direction: column; align-items: stretch; }
+  .seletor-sd select { min-width: 0; }
 }
 @media (max-width: 480px) { .menu a:nth-child(4) { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

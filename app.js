@@ -59,12 +59,12 @@ const APELIDOS = {
   "Caique dias": "Caíque Dias",
   "cesar Agmon": "Cesar",
   "Daneiel de Lima": "Daniel de Lima",
-  "Daniel Araújo Sobrinho": "Daniel_Sobrinho",
+  "Daniel Araújo Sobrinho": "Daniel Sobrinho",
+  "Daniel_Sobrinho": "Daniel Sobrinho",
   "daniel de lima": "Daniel de Lima",
   "Daniel Dionisio": "Daniel Dionísio Ferreira da Silva",
   "Daniel MACHADO": "Daniel Machado",
-  "Daniel Sobrinho": "Daniel_Sobrinho",
-  "Daniel": "Daniel_Sobrinho",
+  "Daniel": "Daniel Sobrinho",
   "Douglas Machado": "Doug",
   "DuarteD": "Duarte",
   "Erick aranha": "Erick Aranha",
@@ -250,8 +250,28 @@ function mostrarHistorico() {
 }
 
 /* ---------------- Showdown ---------------- */
-function mostrarShowdown() {
-  montarShowdown($('#showdown-lista'), [...DADOS.showdown].reverse()); // card no cards.js
+// Abas por season (como o seletor das semanas): a season mais nova é a 0.
+let SEASONS = [], seasonAtual = 0;
+function mostrarShowdown(i) {
+  seasonAtual = Math.max(0, Math.min(SEASONS.length - 1, i));
+  const n = SEASONS[seasonAtual];
+  $('#sel-season').value = String(seasonAtual);
+  $('#sd-ant').disabled = seasonAtual >= SEASONS.length - 1;
+  $('#sd-prox').disabled = seasonAtual === 0;
+  const lista = DADOS.showdown.filter((s) => (s.season || 1) === n).reverse();
+  montarShowdown($('#showdown-lista'), lista); // card no cards.js
+}
+
+// Fundo da seção: arte do último campeão (de todas as seasons), em P&B, 10% e granulado (CSS).
+// Partners e Backgrounds: só uma arte, a do primeiro nome (a criatura vem primeiro nos Backgrounds).
+async function fundoShowdown() {
+  const ultimo = DADOS.showdown[DADOS.showdown.length - 1];
+  if (!ultimo) return;
+  const artes = (await artesDoComandante(ultimo.comandante)).slice(0, 1);
+  $('#sd-fundo').innerHTML = artes.map((a) => {
+    const [fx, fy] = a.foco || [0.5, 0.35];
+    return `<img src="${esc(a.url)}" alt="" loading="lazy" style="object-position:${fx * 100}% ${fy * 100}%">`;
+  }).join('');
 }
 
 /* ---------------- Dica (tooltip) ---------------- */
@@ -315,7 +335,13 @@ async function iniciar() {
   $('#busca').addEventListener('input', mostrarHistorico);
   $('#filtro-loja').addEventListener('change', mostrarHistorico);
   mostrarHistorico();
-  mostrarShowdown();
+  SEASONS = [...new Set(DADOS.showdown.map((s) => s.season || 1))].sort((a, b) => b - a);
+  $('#sel-season').innerHTML = SEASONS.map((n, i) => `<option value="${i}">SEASON ${n}</option>`).join('');
+  $('#sel-season').addEventListener('change', (e) => mostrarShowdown(+e.target.value));
+  $('#sd-ant').addEventListener('click', () => mostrarShowdown(seasonAtual + 1));
+  $('#sd-prox').addEventListener('click', () => mostrarShowdown(seasonAtual - 1));
+  mostrarShowdown(0);
+  fundoShowdown();
   ligarDicas();
 }
 iniciar().catch((err) => {

@@ -455,7 +455,9 @@ function ajustarSD(card) {
   while (larg(fc) > SD.cmdLim && fc > SD.cmdF * 0.7) fc -= 0.5;
   const tc = card.querySelector('.sd-cmd');
   tc.setAttribute('font-size', fc);
-  tc.innerHTML = (l1 ? `<tspan x="${SD.cmdR}" y="${SD.cmdY[0]}" font-weight="600">${esc(l1)}</tspan>` : '')
+  // partners: o "&" sempre em Clash Regular
+  const l1html = l1.endsWith(' &') ? `${esc(l1.slice(0, -2))}<tspan font-weight="400"> &amp;</tspan>` : esc(l1);
+  tc.innerHTML = (l1 ? `<tspan x="${SD.cmdR}" y="${SD.cmdY[0]}" font-weight="600">${l1html}</tspan>` : '')
     + `<tspan x="${SD.cmdR}" y="${SD.cmdY[1]}" font-weight="${p2}">${esc(l2)}</tspan>`;
   const iniCmd = SD.cmdR - larg(fc);
 
