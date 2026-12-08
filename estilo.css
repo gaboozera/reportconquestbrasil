@@ -208,15 +208,15 @@ body { overflow-x: clip; }
   clip-path: polygon(0 8vw, 100% 0, 100% 100%, 0 100%);
 }
 #showdown .nota { color: #c9c9cf; }
-/* Fundo: arte do último campeão em P&B, 10% de opacidade, com granulado; some em degradê para baixo */
+/* Fundo: arte do último campeão em P&B, 20% de opacidade, com granulado; some em degradê para baixo */
 .sd-fundo {
   position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
   top: calc(-70px - 8vw); height: calc(70px + 8vw + min(760px, 120vw));
   display: flex; overflow: hidden; pointer-events: none;
   clip-path: polygon(0 8vw, 100% 0, 100% 100%, 0 100%);
-  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
 }
-.sd-fundo img { flex: 1; min-width: 0; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); opacity: .1; }
+.sd-fundo img { flex: 1; min-width: 0; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); opacity: .2; }
 .sd-fundo::after {
   content: ""; position: absolute; inset: 0; opacity: .14; mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");

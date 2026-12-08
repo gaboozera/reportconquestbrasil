@@ -31,7 +31,7 @@ Site simples (HTML, CSS e JavaScript, sem nada para instalar) que mostra os camp
 ## Showdown: seasons e fundo
 
 - A seção do Showdown tem um seletor de season (igual ao das semanas). Para começar uma season nova, escrever **SEASON 2** (ou TEMPORADA 2) numa linha da coluna E da aba do Showdown, acima da primeira edição dela; as edições abaixo dessa linha entram na Season 2. Também vale uma aba nova com "Season 2" no nome. Sem nada disso, tudo é Season 1.
-- O fundo preto da seção mostra sempre a arte do **último campeão** do Showdown (P&B, 10% e granulado), sozinho, sem precisar mexer em nada. Partners e Backgrounds: só uma arte no fundo, a do primeiro nome (nos Backgrounds, a criatura).
+- O fundo preto da seção mostra sempre a arte do **último campeão** do Showdown (P&B, 20% e granulado), sozinho, sem precisar mexer em nada. Partners e Backgrounds: só uma arte no fundo, a do primeiro nome (nos Backgrounds, a criatura).
 - No card do Showdown, o "&" dos partners fica sempre em Clash Regular.
 
 ## Onde está publicado

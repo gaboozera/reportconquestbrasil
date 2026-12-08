@@ -262,7 +262,7 @@ function mostrarShowdown(i) {
   montarShowdown($('#showdown-lista'), lista); // card no cards.js
 }
 
-// Fundo da seção: arte do último campeão (de todas as seasons), em P&B, 10% e granulado (CSS).
+// Fundo da seção: arte do último campeão (de todas as seasons), em P&B, 20% e granulado (CSS).
 // Partners e Backgrounds: só uma arte, a do primeiro nome (a criatura vem primeiro nos Backgrounds).
 async function fundoShowdown() {
   const ultimo = DADOS.showdown[DADOS.showdown.length - 1];
