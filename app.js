@@ -47,6 +47,7 @@ const CAPAS = {
   '2026-11-01': 'Alexios, Deimos of Kosmos',
   '2026-11-15': 'Dack Fayden, Helping Hand',
   '2026-11-22': 'Yuna, Grand Summoner',
+  '2026-11-29': 'Lord Windgrace',
 };
 
 const APELIDOS = {
