@@ -99,7 +99,8 @@ h1 {
 .resumo-semana { grid-area: resumo; display: flex; gap: 10px; justify-self: end; }
 .chip { border: 2px solid rgba(255,255,255,.5); border-radius: var(--raio); padding: 8px 14px; text-align: center; min-width: 92px; }
 .chip b { display: block; font-family: var(--fonte-titulo); font-style: italic; font-weight: 800; font-size: 34px; line-height: 1; }
-.chip span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.chip { display: flex; flex-direction: column; justify-content: center; align-items: center; } /* texto centralizado na caixa */
+.chip span { display: block; line-height: 1.1; margin-top: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
 
 /* ---------- Blocos ---------- */
 main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
@@ -148,7 +149,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
 /* ---------- Temporada ---------- */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
-.tile { background: var(--azul); color: #fff; padding: 16px 18px; border-radius: var(--raio); }
+.tile { background: var(--azul); color: #fff; padding: 16px 18px; border-radius: var(--raio); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .tile b { display: block; font-family: var(--fonte-titulo); font-style: italic; font-weight: 900; font-size: 52px; line-height: 1; margin-bottom: 8px; }
 .tile span { display: block; font-size: 12px; line-height: 1.2; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; opacity: .9; }
 .painel { background: #fff; border: 2px solid var(--azul); border-radius: var(--raio); padding: 20px; margin-bottom: 20px; }
